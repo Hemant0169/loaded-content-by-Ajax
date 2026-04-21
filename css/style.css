@@ -1,0 +1,195 @@
+/* COLORS (Analogous Scheme): 
+   Primary: #3a0ca3 (Deep Purple)
+   Secondary: #4361ee (Blue)
+   Accent: #4cc9f0 (Cyan)
+   List: [#3a0ca3, #4361ee, #4cc9f0, #480ca8, #3f37c9]
+*/
+
+/* --- Global Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Body Font */
+    line-height: 1.5; /* Requirement: 1.4 - 1.6 */
+    color: #333;
+    background-color: #f8f9fa;
+    font-size: 0.75rem; /* Mobile View Requirement */
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif; /* Heading Font */
+    margin-bottom: 1rem;
+    color: #3a0ca3;
+}
+
+/* --- Layout Containers --- */
+/* Elements with background expand full width, content stays centered */
+header, nav, footer {
+    width: 100%;
+}
+
+.container, .masthead, nav ul, main, footer .content-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 90%;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: #3a0ca3;
+    color: white;
+}
+
+nav {
+    background-color: #4361ee;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0 15px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #4cc9f0;
+}
+
+.masthead {
+    padding: 4rem 0;
+    text-align: center;
+    background: linear-gradient(rgba(58, 12, 163, 0.7), rgba(58, 12, 163, 0.7)), 
+                url('../img/money-bg.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.masthead h1 {
+    color: white;
+    font-size: 2.5rem;
+}
+
+.masthead p {
+    font-size: 1.2rem;
+    color: #4cc9f0;
+}
+
+/* --- Main Content --- */
+main {
+    padding: 3rem 0;
+    text-align: center; /* Mobile: Entire content aligned center */
+}
+
+.article {
+    margin-bottom: 4rem;
+}
+
+figure {
+    margin-bottom: 1.5rem;
+}
+
+figure img {
+    width: 100%;
+    max-width: 400px; /* Assignment optimization requirement */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+figcaption {
+    font-style: italic;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.text p {
+    margin-bottom: 1rem;
+    text-align: left; /* Requirement: paragraph text aligned left */
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #4cc9f0;
+    margin: 3rem 0;
+}
+
+/* --- Portfolio Grid --- */
+.portfolio-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.portfolio-card {
+    flex: 0 0 100%; /* Mobile: 1 Column */
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border-bottom: 4px solid #4cc9f0;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #3a0ca3;
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.socials a {
+    color: #4cc9f0;
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+/* --- Responsive Media Queries --- */
+
+/* Tablet View (35rem < x < 80rem) */
+@media (min-width: 35rem) {
+    body { font-size: 1rem; } /* Tablet Font Size */
+
+    .article-content {
+        display: flex;
+        align-items: center;
+        gap: 5%;
+    }
+
+    figure {
+        flex: 0 0 40%; /* Image takes 40% */
+    }
+
+    .text {
+        flex: 0 0 55%; /* Text takes 60% (roughly) */
+    }
+
+    .portfolio-card {
+        flex: 0 0 calc(50% - 1rem); /* 2 Columns */
+    }
+}
+
+/* Desktop View (> 80rem) */
+@media (min-width: 80rem) {
+    body { font-size: 1.25rem; } /* Desktop Font Size */
+
+    main {
+        text-align: left; /* Content aligned left in Desktop */
+    }
+
+    .portfolio-card {
+        flex: 0 0 calc(33.333% - 1.5rem); /* 3 Columns */
+    }
+}
